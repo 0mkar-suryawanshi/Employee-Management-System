@@ -15,6 +15,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 	@Autowired
 	private EmployeeRepo employeeRepo;
+
 	@Override
 	public Employee addEmployee(Employee employee) {
 		return employeeRepo.save(employee);
@@ -27,19 +28,36 @@ public class EmployeeServiceImpl implements EmployeeService {
 	}
 
 	@Override
-	public Employee findEmpById(Integer id) {
-		Optional<Employee> findEmployeeOptional = employeeRepo.findById(id);
-		return  findEmployeeOptional;
+	public Optional<Employee> findEmpById(Integer id) {
+		Optional<Employee> findEmployee = employeeRepo.findById(id);
+
+		if (findEmployee.isPresent()) {
+			return findEmployee;
+		} else {
+			return null;
+
+		}
 	}
 
 	@Override
-	public String updateEmployee(Employee employee) {
-		return null;
+	public String updateEmployee(Integer id, Employee employee) {
+		
+		Optional<Employee> findEmployeeOptional = employeeRepo.findById(id);
+		if(findEmployeeOptional.isPresent())
+		{
+			employeeRepo.save(employee);
+            return "Updated Successfully";
+		}
+		else {
+			return "Employee Not Found";
+		}
+	
 	}
 
 	@Override
 	public List<Employee> getAllEmployee() {
-		return null;
+		List<Employee> findAllEmployees = employeeRepo.findAll();
+		return findAllEmployees;
 	}
 
 }
